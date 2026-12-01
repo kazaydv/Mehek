@@ -79,7 +79,7 @@ header.top .btn{padding:11px 20px;font-size:15px}
   box-shadow:0 6px 18px -8px rgba(0,0,0,.35);cursor:pointer;display:grid;place-items:center;font-size:20px;color:var(--ink)}
 .g-arrow.prev{left:12px}.g-arrow.next{right:12px}
 .g-count{position:absolute;right:14px;top:14px;background:rgba(43,22,49,.75);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
-.g-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.g-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .g-thumbs button{padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:1/1}
 .g-thumbs button img{width:100%;height:100%;object-fit:cover}
 .g-thumbs button[aria-current="true"]{border-color:var(--gulab)}
@@ -314,23 +314,21 @@ footer .logo{font-size:22px;color:var(--ink)}
           <figure><img src="assets/hero-ponytail.jpg" alt="Pink Mehek hair tie holding a dark ponytail" width="1080" height="1080"><figcaption>Gulab · pink</figcaption></figure>
           <figure><img src="assets/lavender-ponytail.jpg" alt="Purple Mehek hair tie holding a dark ponytail" width="1080" height="1080" loading="lazy"><figcaption>Lavender · purple</figcaption></figure>
           <figure><img src="assets/mix-wrist.jpg" alt="Three Mehek hair ties in pink, purple and yellow worn as bracelets on a wrist" width="1080" height="1080" loading="lazy"><figcaption>Mix · one of each</figcaption></figure>
-          <figure><img src="assets/hero-wrist.jpg" alt="Purple hair tie worn on the wrist as a bracelet" width="1080" height="1080" loading="lazy"><figcaption>Wear it on your wrist</figcaption></figure>
           <figure><img src="assets/scent-gulab-tie.jpg" alt="Pink Mehek hair tie on rose petals" width="1080" height="1080" loading="lazy"><figcaption>Gulab · close-up</figcaption></figure>
           <figure><img src="assets/yellow-ponytail.jpg" alt="Yellow Mehek hair tie holding a dark ponytail" width="1080" height="1080" loading="lazy"><figcaption>Osmanthus · yellow</figcaption></figure>
         </div>
         <button class="g-arrow prev" type="button" aria-label="Previous photo">‹</button>
         <button class="g-arrow next" type="button" aria-label="Next photo">›</button>
-        <span class="g-count" id="gCount">1 / 6</span>
+        <span class="g-count" id="gCount">1 / 5</span>
       </div>
       <div class="g-thumbs" id="gThumbs">
         <button type="button" aria-label="Photo 1" aria-current="true"><img src="assets/hero-ponytail.jpg" alt=""></button>
         <button type="button" aria-label="Photo 2"><img src="assets/lavender-ponytail.jpg" alt=""></button>
         <button type="button" aria-label="Photo 3"><img src="assets/mix-wrist.jpg" alt=""></button>
-        <button type="button" aria-label="Photo 4"><img src="assets/hero-wrist.jpg" alt=""></button>
-        <button type="button" aria-label="Photo 5"><img src="assets/scent-gulab-tie.jpg" alt=""></button>
-        <button type="button" aria-label="Photo 6"><img src="assets/yellow-ponytail.jpg" alt=""></button>
+        <button type="button" aria-label="Photo 4"><img src="assets/scent-gulab-tie.jpg" alt=""></button>
+        <button type="button" aria-label="Photo 5"><img src="assets/yellow-ponytail.jpg" alt=""></button>
       </div>
-      <div class="g-dots" id="gDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="g-dots" id="gDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
     </div>
 
     <div class="buy">
@@ -414,7 +412,7 @@ footer .logo{font-size:22px;color:var(--ink)}
     <ol class="steps">
       <li><div class="img"><img src="assets/hero-ponytail.jpg" alt="" loading="lazy"></div><div class="txt"><h3>Tie your hair</h3><p>Use it like any hair tie, for a ponytail, bun or braid.</p></div></li>
       <li><div class="img"><img src="assets/scent-gulab-tie.jpg" alt="" loading="lazy"></div><div class="txt"><h3>Stretch to refresh</h3><p>Give it a stretch or squeeze whenever you want more scent.</p></div></li>
-      <li><div class="img"><img src="assets/hero-wrist.jpg" alt="" loading="lazy"></div><div class="txt"><h3>Wear it all day</h3><p>On your hair or on your wrist. It goes with every outfit.</p></div></li>
+      <li><div class="img"><img src="assets/yellow-ponytail.jpg" alt="" loading="lazy"></div><div class="txt"><h3>Wear it all day</h3><p>On your hair or on your wrist. It goes with every outfit.</p></div></li>
     </ol>
   </div>
 </section>
@@ -641,7 +639,7 @@ track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(current 
 
 /* scent pickers anywhere on the page set the order form */
 /* hero gallery follows the scent: Gulab -> pink ponytail, Lavender -> purple ponytail, Osmanthus -> yellow close-up, Mix -> all three on a wrist */
-const scentSlide = { 'Gulab (rose)': 0, 'Lavender': 1, 'Osmanthus': 5, 'Mix': 2 };
+const scentSlide = { 'Gulab (rose)': 0, 'Lavender': 1, 'Osmanthus': 4, 'Mix': 2 };
 function pickScent(value) {
   const r = form.querySelector(`input[name=scent][value="${value}"]`); if (r) r.checked = true;
   if (value in scentSlide) go(scentSlide[value]);
