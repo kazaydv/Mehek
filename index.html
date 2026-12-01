@@ -313,7 +313,7 @@ footer .logo{font-size:22px;color:var(--ink)}
         <div class="g-track" id="gTrack" tabindex="0">
           <figure><img src="assets/hero-ponytail.jpg" alt="Pink Mehek hair tie holding a dark ponytail" width="1080" height="1080"><figcaption>Gulab · pink</figcaption></figure>
           <figure><img src="assets/lavender-ponytail.jpg" alt="Purple Mehek hair tie holding a dark ponytail" width="1080" height="1080" loading="lazy"><figcaption>Lavender · purple</figcaption></figure>
-          <figure><img src="assets/flatlay-3.jpg" alt="Three Mehek hair ties in pink, purple and yellow" width="1080" height="1080" loading="lazy"><figcaption>Mix · one of each</figcaption></figure>
+          <figure><img src="assets/mix-wrist.jpg" alt="Three Mehek hair ties in pink, purple and yellow worn as bracelets on a wrist" width="1080" height="1080" loading="lazy"><figcaption>Mix · one of each</figcaption></figure>
           <figure><img src="assets/hero-wrist.jpg" alt="Purple hair tie worn on the wrist as a bracelet" width="1080" height="1080" loading="lazy"><figcaption>Wear it on your wrist</figcaption></figure>
           <figure><img src="assets/scent-gulab-tie.jpg" alt="Pink Mehek hair tie on rose petals" width="1080" height="1080" loading="lazy"><figcaption>Gulab · close-up</figcaption></figure>
           <figure><img src="assets/scent-osmanthus-tie.jpg" alt="Yellow Mehek hair tie on osmanthus flowers" width="1080" height="1080" loading="lazy"><figcaption>Osmanthus · yellow</figcaption></figure>
@@ -325,7 +325,7 @@ footer .logo{font-size:22px;color:var(--ink)}
       <div class="g-thumbs" id="gThumbs">
         <button type="button" aria-label="Photo 1" aria-current="true"><img src="assets/hero-ponytail.jpg" alt=""></button>
         <button type="button" aria-label="Photo 2"><img src="assets/lavender-ponytail.jpg" alt=""></button>
-        <button type="button" aria-label="Photo 3"><img src="assets/flatlay-3.jpg" alt=""></button>
+        <button type="button" aria-label="Photo 3"><img src="assets/mix-wrist.jpg" alt=""></button>
         <button type="button" aria-label="Photo 4"><img src="assets/hero-wrist.jpg" alt=""></button>
         <button type="button" aria-label="Photo 5"><img src="assets/scent-gulab-tie.jpg" alt=""></button>
         <button type="button" aria-label="Photo 6"><img src="assets/scent-osmanthus-tie.jpg" alt=""></button>
@@ -640,8 +640,11 @@ thumbs.forEach((t, k) => t.addEventListener('click', () => go(k)));
 track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(current + 1); if (e.key === 'ArrowLeft') go(current - 1); });
 
 /* scent pickers anywhere on the page set the order form */
+/* hero gallery follows the scent: Gulab -> pink ponytail, Lavender -> purple ponytail, Osmanthus -> yellow close-up, Mix -> all three on a wrist */
+const scentSlide = { 'Gulab (rose)': 0, 'Lavender': 1, 'Osmanthus': 5, 'Mix': 2 };
 function pickScent(value) {
   const r = form.querySelector(`input[name=scent][value="${value}"]`); if (r) r.checked = true;
+  if (value in scentSlide) go(scentSlide[value]);
   $$('.sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scent === value)));
   $('#swLabel').textContent = value;
   renderSummary();
