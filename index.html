@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mehek · Scented Hair Ties</title>
+<meta name="description" content="Thick, stretchy hair ties with fragrance built in. Gulab, Lavender and Osmanthus. Box of 3 for ₹449. Cash on Delivery across India.">
+<meta property="og:title" content="Mehek · Hair that smells fresh all day">
+<meta property="og:description" content="Scented hair ties. Box of 3 for ₹449. Cash on Delivery.">
+<meta property="og:image" content="assets/ponytail.jpg">
+<meta name="theme-color" content="#2B1631">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<!-- Meta Pixel: paste your pixel code here once you create it in Meta Events Manager -->
+<style>
+/* Page flow (one job: get the order):
+   bar → header → HERO (gallery + buy box) → problem → solution → how it works → scents → compare
+   → what's in the box → gifting → ORDER FORM → FAQ → final CTA → footer. Sticky buy bar on phones. */
+:root{
+  --bg:#FFFAFB; --surface:#FFFFFF; --soft:#FBEFF3; --ink:#2B1631; --muted:#6E5A72; --line:#EEDFE5;
+  --gulab:#D9346A; --gulab-dark:#B8255A; --leaf:#2F7A52; --error:#B42318;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:20px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gulab)}
+.sec{padding-block:72px}
+.sec-head{max-width:640px;display:grid;gap:12px;margin-bottom:36px}
+.sec-head p{color:var(--muted);font-size:18px}
+.center{text-align:center;margin-inline:auto}
+:focus-visible{outline:3px solid var(--gulab);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gulab);color:#fff;border:0;border-radius:999px;
+  font:700 17px var(--body);padding:17px 30px;text-decoration:none;cursor:pointer;box-shadow:0 12px 26px -14px var(--gulab);transition:background .15s}
+.btn:hover{background:var(--gulab-dark)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--soft)}
+.btn.block{width:100%}
+
+/* top bar + header */
+.bar{background:var(--ink);color:#fff;font-size:13px;font-weight:500;text-align:center;padding:9px 16px}
+.bar b{color:#FF9DBD}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.03em;text-decoration:none}
+.logo span{color:var(--gulab)}
+nav.links{display:flex;gap:26px;font-weight:500;font-size:15px}
+nav.links a{text-decoration:none;color:var(--muted)}
+nav.links a:hover{color:var(--ink)}
+header.top .btn{padding:11px 20px;font-size:15px}
+
+/* HERO */
+.hero{padding-block:28px 64px}
+.hero .wrap{display:grid;grid-template-columns:1.08fr 1fr;gap:48px;align-items:start}
+.gallery{position:sticky;top:84px;display:grid;gap:12px;min-width:0}
+.g-main{position:relative;border-radius:28px;overflow:hidden;background:var(--soft)}
+.g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1/1;max-width:100%}
+.g-track::-webkit-scrollbar{display:none}
+.g-track figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.g-track img{width:100%;height:100%;object-fit:cover}
+.g-track figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.35);cursor:pointer;display:grid;place-items:center;font-size:20px;color:var(--ink)}
+.g-arrow.prev{left:12px}.g-arrow.next{right:12px}
+.g-count{position:absolute;right:14px;top:14px;background:rgba(43,22,49,.75);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.g-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.g-thumbs button{padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:1/1}
+.g-thumbs button img{width:100%;height:100%;object-fit:cover}
+.g-thumbs button[aria-current="true"]{border-color:var(--gulab)}
+.g-dots{display:none;justify-content:center;gap:7px}
+.g-dots span{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.g-dots span.on{background:var(--gulab);width:20px;border-radius:99px}
+
+.buy{display:grid;gap:18px;min-width:0}
+.buy h1{font-size:clamp(38px,5.2vw,58px);font-weight:800}
+.buy h1 em{font-style:normal;color:var(--gulab)}
+.buy .lede{font-size:18px;color:var(--muted)}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.ticks li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:#E5F2EA;color:var(--leaf);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price-row b{font-family:var(--display);font-size:40px;letter-spacing:-.02em}
+.price-row s{color:var(--muted);font-size:18px}
+.save{background:#E5F2EA;color:var(--leaf);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.price-row small{flex-basis:100%;color:var(--muted);font-size:14px}
+.swatches{display:grid;gap:10px}
+.swatches .label{font-size:14px;font-weight:700}
+.swatches .label span{font-weight:500;color:var(--muted)}
+.sw-row{display:flex;gap:10px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px 8px 8px;cursor:pointer;font:500 15px var(--body);color:var(--ink)}
+.sw i{width:22px;height:22px;border-radius:50%}
+.sw[aria-pressed="true"]{border-color:var(--gulab)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.trust div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.25}
+.trust div span{display:block;font-size:20px;margin-bottom:4px}
+
+/* PROBLEM */
+.problem{background:var(--ink);color:#fff}
+.problem .eyebrow{color:#FF9DBD}
+.problem .sec-head p{color:#D8C8DC}
+.problem .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.problem .photo{border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.problem .photo img{width:100%;height:100%;object-fit:cover}
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pain{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;display:grid;gap:8px;align-content:start}
+.pain .ic{font-size:26px}
+.pain h3{font-size:19px}
+.pain p{color:#D8C8DC;font-size:15px}
+
+/* SOLUTION */
+.solution .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.solution .photo{border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.solution .photo img{width:100%;height:100%;object-fit:cover}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.benefit{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:8px;align-content:start}
+.benefit .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.benefit p{color:var(--muted);font-size:15px}
+
+/* HOW */
+.how{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.steps .img{aspect-ratio:4/3;overflow:hidden;max-width:100%}
+.steps .img img{width:100%;height:100%;object-fit:cover}
+.steps .txt{padding:20px;display:grid;gap:6px;align-content:start}
+.steps .txt::before{content:"Step " counter(s);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gulab)}
+.steps p{color:var(--muted)}
+
+/* SCENTS */
+.scents{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scent{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.scent .img{aspect-ratio:1/1;overflow:hidden;position:relative;max-width:100%}
+.scent .img img{width:100%;height:100%;object-fit:cover}
+.scent .chip{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.94);border-radius:999px;padding:6px 12px 6px 6px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.scent .chip i{width:20px;height:20px;border-radius:50%}
+.scent .txt{padding:20px;display:grid;gap:8px;align-content:start}
+.scent .notes{color:var(--muted);font-size:15px}
+.scent .mood{font-size:13px;font-weight:700;color:var(--ink);background:var(--soft);border-radius:999px;padding:4px 10px;justify-self:start}
+.scent button{margin-top:6px;justify-self:start;background:none;border:0;padding:0;font:700 15px var(--body);color:var(--gulab);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mixnote{margin-top:18px;text-align:center;color:var(--muted)}
+.mixnote b{color:var(--ink)}
+
+/* COMPARE */
+.compare-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table.compare{width:100%;border-collapse:collapse;min-width:560px;font-size:15px}
+.compare th,.compare td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.compare th:first-child,.compare td:first-child{text-align:left;font-weight:500}
+.compare thead th{font-family:var(--display);font-size:17px;font-weight:600}
+.compare thead th.us{color:#fff;background:var(--gulab)}
+.compare td.us{background:color-mix(in srgb,var(--gulab) 7%,transparent);font-weight:700}
+.compare tr:last-child td{border-bottom:0}
+.y{color:var(--leaf);font-weight:700}.n{color:#A8949F}
+
+/* BOX */
+.box .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.box .photo{border-radius:24px;overflow:hidden;aspect-ratio:1/1;max-width:100%}
+.box .photo img{width:100%;height:100%;object-fit:cover}
+.specs{display:grid;gap:0;border-top:1px solid var(--line);margin-top:8px}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0;font-weight:700;text-align:right}
+.care{margin-top:20px;background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px}
+.care b{display:block;margin-bottom:4px}
+
+/* GIFT */
+.gift{padding-block:0 72px}
+.gift .card{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;background:var(--gulab);color:#fff}
+.gift .photo{min-height:340px;max-width:100%}
+.gift .photo img{width:100%;height:100%;object-fit:cover}
+.gift .txt{padding:44px;display:grid;gap:16px;align-content:center}
+.gift .eyebrow{color:#FFE1EA}
+.gift p{color:#FFE1EA;font-size:17px}
+.gift .btn{background:#fff;color:var(--gulab);justify-self:start;box-shadow:none}
+.gift .btn:hover{background:#FFF0F4}
+
+/* ORDER */
+.order{background:var(--soft)}
+.order .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+.order aside{position:sticky;top:88px;display:grid;gap:16px}
+.order aside .photo{border-radius:24px;overflow:hidden;aspect-ratio:1/1;max-width:100%}
+.order aside .photo img{width:100%;height:100%;object-fit:cover}
+.assure{display:grid;gap:10px;background:var(--surface);border-radius:18px;padding:18px;font-size:15px}
+.assure div{display:flex;gap:10px}
+.form-card{background:var(--surface);border-radius:24px;padding:28px;box-shadow:0 20px 50px -30px rgba(43,22,49,.35)}
+form{display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+legend{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:12px;padding:0}
+.choices{display:grid;gap:10px}
+.choices.cols-2{grid-template-columns:1fr 1fr}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0}
+.choice label{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:14px;
+  padding:14px 16px;cursor:pointer;font-weight:500;min-height:56px}
+.choice label .sub{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.choice label b{font-family:var(--display);font-size:20px;white-space:nowrap}
+.choice input:checked + label{border-color:var(--gulab);background:color-mix(in srgb,var(--gulab) 4%,#fff)}
+.choice input:focus-visible + label{outline:3px solid var(--gulab);outline-offset:2px}
+.badge{display:inline-block;background:var(--leaf);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-3px}
+.field{display:grid;gap:6px}
+.field label{font-size:14px;font-weight:700}
+.field label small{font-weight:500;color:var(--muted)}
+.field input,.field textarea{font:16px var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;width:100%}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gulab);box-shadow:0 0 0 3px color-mix(in srgb,var(--gulab) 15%,transparent)}
+.field .err{color:var(--error);font-size:13px;display:none}
+.field.invalid input,.field.invalid textarea{border-color:var(--error)}
+.field.invalid .err{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.summary{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;font-variant-numeric:tabular-nums}
+.summary div{display:flex;justify-content:space-between;gap:12px}
+.summary .total{border-top:1px solid var(--line);padding-top:10px;font-weight:700;font-size:18px}
+.summary .hint{font-size:13px;color:var(--leaf);font-weight:700}
+.form-error{color:var(--error);font-weight:500;display:none}
+.fine{font-size:13px;color:var(--muted);text-align:center}
+.done{display:none;text-align:center;gap:14px}
+.done.show{display:grid}
+.done h3{font-size:30px}
+.done .oid{font-family:var(--display);font-size:22px;color:var(--gulab)}
+.done p{color:var(--muted)}
+.btn.wa{background:#1FA855;box-shadow:0 10px 24px -12px #1FA855}
+
+/* FAQ + final */
+.faq{max-width:780px;margin-inline:auto}
+.faq details{border-bottom:1px solid var(--line);padding-block:18px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gulab);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:10px}
+.final{padding-block:0 72px}
+.final .card{background:var(--ink);color:#fff;border-radius:28px;padding:56px 24px;text-align:center;display:grid;gap:16px;justify-items:center}
+.final p{color:#D8C8DC;max-width:46ch}
+footer{border-top:1px solid var(--line);padding-block:32px 110px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer .logo{font-size:22px;color:var(--ink)}
+
+/* sticky buy bar (phones) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:none;
+  justify-content:space-between;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s;
+  padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.sticky.show{transform:none}
+.sticky b{font-family:var(--display);font-size:22px}
+.sticky small{display:block;color:var(--muted);font-size:12px}
+.sticky .btn{padding:13px 22px;font-size:15px}
+
+@media (max-width:900px){
+  nav.links{display:none}
+  .hero .wrap,.problem .grid,.solution .grid,.box .grid,.order .grid,.gift .card{grid-template-columns:1fr}
+  .gallery,.order aside{position:static}
+  .g-thumbs{display:none}.g-dots{display:flex}
+  .solution .photo{order:-1}
+  .problem .photo,.solution .photo{aspect-ratio:16/11}
+  .order aside .photo{display:none}
+  .steps,.scents{grid-template-columns:1fr}
+  .scent .img{aspect-ratio:16/9}
+  .steps li{grid-template-columns:120px 1fr;grid-template-rows:none}
+  .steps .img{aspect-ratio:auto;height:100%}
+  .sticky{display:flex}
+  .sec{padding-block:56px}
+  .gift .txt{padding:28px}
+  .gift .photo{min-height:240px}
+}
+@media (max-width:560px){
+  .pains,.benefits{grid-template-columns:1fr}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .form-card{padding:20px}
+  .row2{grid-template-columns:1fr}
+  .g-arrow{display:none}
+  .hero{padding-top:0}
+  .hero .wrap{padding-left:0;padding-right:0;gap:20px}
+  .g-main{border-radius:0}
+  .buy{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">🚚 <b>Free delivery</b> on orders ₹600+ · Cash on Delivery available</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Mehek<span>.</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#why">Why Mehek</a><a href="#how">How it works</a><a href="#scents">Scents</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#order">Order now</a>
+  </div>
+</header>
+
+<!-- HERO: gallery + buy box -->
+<section class="hero">
+  <div class="wrap">
+    <div class="gallery" aria-roledescription="carousel" aria-label="Product photos">
+      <div class="g-main">
+        <div class="g-track" id="gTrack" tabindex="0">
+          <figure><img src="assets/ponytail.jpg" alt="Yellow Mehek hair tie holding a ponytail" width="1080" height="1080"><figcaption>Osmanthus · yellow</figcaption></figure>
+          <figure><img src="assets/flatlay.jpg" alt="Hair ties in purple, yellow, green, pink and rose" width="1080" height="1080" loading="lazy"><figcaption>All colours</figcaption></figure>
+          <figure><img src="assets/wrist.jpg" alt="Purple hair tie worn on the wrist as a bracelet" width="1080" height="1080" loading="lazy"><figcaption>Wear it on your wrist</figcaption></figure>
+          <figure><img src="assets/detail-tie.jpg" alt="Close-up of the thick ribbed hair tie in a ponytail" width="1080" height="1080" loading="lazy"><figcaption>Thick, soft hold</figcaption></figure>
+          <figure><img src="assets/detail-rings.jpg" alt="Close-up of the ribbed fabric on two pink hair ties" width="1080" height="1080" loading="lazy"><figcaption>Ribbed, stretchy fabric</figcaption></figure>
+        </div>
+        <button class="g-arrow prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="g-arrow next" type="button" aria-label="Next photo">›</button>
+        <span class="g-count" id="gCount">1 / 5</span>
+      </div>
+      <div class="g-thumbs" id="gThumbs">
+        <button type="button" aria-label="Photo 1" aria-current="true"><img src="assets/ponytail.jpg" alt=""></button>
+        <button type="button" aria-label="Photo 2"><img src="assets/flatlay.jpg" alt=""></button>
+        <button type="button" aria-label="Photo 3"><img src="assets/wrist.jpg" alt=""></button>
+        <button type="button" aria-label="Photo 4"><img src="assets/detail-tie.jpg" alt=""></button>
+        <button type="button" aria-label="Photo 5"><img src="assets/detail-rings.jpg" alt=""></button>
+      </div>
+      <div class="g-dots" id="gDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="buy">
+      <p class="eyebrow">Scented hair ties · Box of 3</p>
+      <h1>Hair that smells <em>fresh</em> all day.</h1>
+      <p class="lede">A thick, stretchy hair tie with fragrance built into the fabric. Tie your hair and smell like gulab, lavender or osmanthus, without spraying anything on it.</p>
+      <ul class="ticks">
+        <li>Covers hair-oil, sweat and city smells</li>
+        <li>Soft, wide band that won't snap or tug</li>
+        <li>Doubles as a bracelet when your hair is down</li>
+      </ul>
+      <div class="price-row"><b>₹449</b><s>₹599</s><span class="save">Save 25%</span><small>Box of 3 hair ties · inclusive of all taxes</small></div>
+      <div class="swatches">
+        <p class="label">Scent: <span id="swLabel">Gulab (rose)</span></p>
+        <div class="sw-row" role="group" aria-label="Choose scent">
+          <button class="sw" type="button" data-scent="Gulab (rose)" aria-pressed="true"><i style="background:#E25A9A"></i>Gulab</button>
+          <button class="sw" type="button" data-scent="Lavender" aria-pressed="false"><i style="background:#9B6FE0"></i>Lavender</button>
+          <button class="sw" type="button" data-scent="Osmanthus" aria-pressed="false"><i style="background:#F2B632"></i>Osmanthus</button>
+          <button class="sw" type="button" data-scent="Mix" aria-pressed="false"><i style="background:conic-gradient(#E25A9A 0 33%,#9B6FE0 0 66%,#F2B632 0)"></i>Mix</button>
+        </div>
+      </div>
+      <a class="btn block" href="#order">Order now · Cash on Delivery</a>
+      <div class="trust">
+        <div><span>💵</span>Cash on Delivery</div>
+        <div><span>🚚</span>Ships across India</div>
+        <div><span>🎁</span>Gift-ready box</div>
+        <div><span>💬</span>WhatsApp support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="sec problem" id="why">
+  <div class="wrap">
+    <div class="grid">
+      <div class="photo"><img src="assets/life-problem.jpg" alt="Woman with long dark hair" width="1200" height="1200" loading="lazy"></div>
+      <div>
+        <div class="sec-head">
+          <p class="eyebrow">Sound familiar?</p>
+          <h2>Your hair holds on to every smell of the day.</h2>
+          <p>By evening, your hair smells like everything it's been through. And the usual fixes don't help much.</p>
+        </div>
+        <div class="pains">
+          <div class="pain"><span class="ic">🫙</span><h3>Hair-oil smell</h3><p>You oil your hair for its health, but the heavy smell stays with you all day.</p></div>
+          <div class="pain"><span class="ic">🚇</span><h3>Sweat, Metro and traffic</h3><p>Summer heat, crowded rides and pollution leave hair smelling stale.</p></div>
+          <div class="pain"><span class="ic">🍳</span><h3>Kitchen smells</h3><p>One round of tadka and your hair smells of it till you wash it again.</p></div>
+          <div class="pain"><span class="ic">💢</span><h3>Fixes that don't fit</h3><p>Perfume dries out hair, dry shampoo isn't made for oiled hair, and thin rubber bands snap and tug.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="sec solution">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="sec-head">
+          <p class="eyebrow">Meet Mehek</p>
+          <h2>A hair tie that smells as good as it holds.</h2>
+          <p>We put the fragrance in the one thing you wear in your hair every day. No sprays, no extra step.</p>
+        </div>
+        <div class="benefits">
+          <div class="benefit"><span class="ic">🌸</span><h3>Scent built in</h3><p>Each colour carries its own fragrance, right where your hair is tied.</p></div>
+          <div class="benefit"><span class="ic">🤍</span><h3>Nothing on your scalp</h3><p>The scent stays in the fabric. Nothing wet or oily goes on your hair.</p></div>
+          <div class="benefit"><span class="ic">💪</span><h3>Thick and stretchy</h3><p>A wide, soft band holds ponytails and buns without snapping.</p></div>
+          <div class="benefit"><span class="ic">✨</span><h3>Hair tie or bracelet</h3><p>Hair down? Wear it on your wrist and keep the scent close.</p></div>
+        </div>
+      </div>
+      <div class="photo"><img src="assets/life-ponytail.jpg" alt="Woman with a dark ponytail" width="1200" height="1200" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">How it works</p><h2>Three easy steps</h2></div>
+    <ol class="steps">
+      <li><div class="img"><img src="assets/detail-tie.jpg" alt="" loading="lazy"></div><div class="txt"><h3>Tie your hair</h3><p>Use it like any hair tie, for a ponytail, bun or braid.</p></div></li>
+      <li><div class="img"><img src="assets/detail-rings.jpg" alt="" loading="lazy"></div><div class="txt"><h3>Stretch to refresh</h3><p>Give it a stretch or squeeze whenever you want more scent.</p></div></li>
+      <li><div class="img"><img src="assets/wrist.jpg" alt="" loading="lazy"></div><div class="txt"><h3>Wear it all day</h3><p>On your hair or on your wrist. It goes with every outfit.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- SCENTS -->
+<section class="sec" id="scents">
+  <div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">The scents</p><h2>Pick your mehek</h2><p>Each colour has its own fragrance.</p></div>
+    <div class="scents">
+      <article class="scent">
+        <div class="img"><img src="assets/scent-gulab.jpg" alt="Pink rose petals" width="1200" height="1200" loading="lazy"><span class="chip"><i style="background:#E25A9A"></i>Pink tie</span></div>
+        <div class="txt"><h3>Gulab</h3><p class="notes">Fresh rose petals. Soft, sweet and familiar.</p><span class="mood">Everyday favourite</span><button type="button" data-pick="Gulab (rose)">Choose Gulab →</button></div>
+      </article>
+      <article class="scent">
+        <div class="img"><img src="assets/scent-lavender.jpg" alt="Lavender flowers" width="1200" height="1200" loading="lazy"><span class="chip"><i style="background:#9B6FE0"></i>Purple tie</span></div>
+        <div class="txt"><h3>Lavender</h3><p class="notes">Clean, herbal and calming.</p><span class="mood">Calm and fresh</span><button type="button" data-pick="Lavender">Choose Lavender →</button></div>
+      </article>
+      <article class="scent">
+        <div class="img"><img src="assets/scent-osmanthus.jpg" alt="Small yellow osmanthus flowers" width="1200" height="1200" loading="lazy"><span class="chip"><i style="background:#F2B632"></i>Yellow tie</span></div>
+        <div class="txt"><h3>Osmanthus</h3><p class="notes">A sweet floral with a hint of apricot.</p><span class="mood">Sweet and bright</span><button type="button" data-pick="Osmanthus">Choose Osmanthus →</button></div>
+      </article>
+    </div>
+    <p class="mixnote">Can't decide? Choose <b>Mix</b> and get one of each scent in your box.</p>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Compare</p><h2>Why not just use…</h2></div>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr><th scope="col"></th><th scope="col" class="us">Mehek</th><th scope="col">Rubber band</th><th scope="col">Hair perfume</th></tr></thead>
+        <tbody>
+          <tr><td>Hair smells nice</td><td class="us y">✓</td><td class="n">✕</td><td class="y">✓</td></tr>
+          <tr><td>Holds your hair</td><td class="us y">✓</td><td class="y">✓</td><td class="n">✕</td></tr>
+          <tr><td>Nothing sprayed on hair</td><td class="us y">✓</td><td class="y">✓</td><td class="n">✕</td></tr>
+          <tr><td>Soft, wide band</td><td class="us y">✓</td><td class="n">✕</td><td class="n">–</td></tr>
+          <tr><td>Doubles as a bracelet</td><td class="us y">✓</td><td class="n">✕</td><td class="n">✕</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S IN THE BOX -->
+<section class="sec box" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid">
+      <div class="photo"><img src="assets/flatlay.jpg" alt="Five hair ties in different colours" width="1080" height="1080" loading="lazy"></div>
+      <div>
+        <div class="sec-head" style="margin-bottom:8px"><p class="eyebrow">What's in the box</p><h2>The details</h2></div>
+        <dl class="specs">
+          <div><dt>In each box</dt><dd>3 scented hair ties</dd></div>
+          <div><dt>Size</dt><dd>About 6 cm across</dd></div>
+          <div><dt>Thickness</dt><dd>About 1 cm, soft and wide</dd></div>
+          <div><dt>Fabric</dt><dd>Stretchy ribbed fabric</dd></div>
+          <div><dt>Scents</dt><dd>Gulab · Lavender · Osmanthus</dd></div>
+          <div><dt>Packaging</dt><dd>Gift-ready box</dd></div>
+        </dl>
+        <div class="care"><b>Make the scent last longer</b>Keep it dry: take it off before you shower or swim. Store spare ties in their box, away from direct sun.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section class="gift">
+  <div class="wrap">
+    <div class="card">
+      <div class="photo"><img src="assets/life-gift.jpg" alt="Gift box tied with a pink ribbon" width="1200" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="eyebrow">Gifting</p>
+        <h2>The ₹799 gift she'll actually use every day.</h2>
+        <p>Two boxes, six scented hair ties, and free delivery. For birthdays, bridesmaids, Rakhi or Secret Santa. Add a gift message when you order.</p>
+        <a class="btn" href="#order" data-pack="pk2">Order the gift pack</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="sec order" id="order">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Order</p><h2>Get your Mehek</h2><p>Takes a minute. Pay cash when it arrives.</p></div>
+    <div class="grid">
+      <aside>
+        <div class="photo"><img src="assets/ponytail.jpg" alt="" loading="lazy"></div>
+        <div class="assure">
+          <div>💵 <span><b>Cash on Delivery</b> on every order</span></div>
+          <div>💬 <span><b>WhatsApp confirmation</b> before we ship</span></div>
+          <div>🚚 <span><b>Free delivery</b> on orders ₹600+</span></div>
+        </div>
+      </aside>
+
+      <div class="form-card">
+        <form id="orderForm" novalidate>
+          <fieldset>
+            <legend>1. Choose your box</legend>
+            <div class="choices">
+              <div class="choice"><input type="radio" name="pack" id="pk1" value="1 box (3 ties)" data-price="449" checked><label for="pk1"><span>1 box<span class="sub">3 hair ties</span></span><b>₹449</b></label></div>
+              <div class="choice"><input type="radio" name="pack" id="pk2" value="2 boxes (6 ties)" data-price="799"><label for="pk2"><span>2 boxes <span class="badge">Free delivery</span><span class="sub">6 hair ties · great for gifting</span></span><b>₹799</b></label></div>
+              <div class="choice"><input type="radio" name="pack" id="pk3" value="3 boxes (9 ties)" data-price="1099"><label for="pk3"><span>3 boxes <span class="badge">Best value</span><span class="sub">9 hair ties · ₹122 each</span></span><b>₹1,099</b></label></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Choose your scent</legend>
+            <div class="choices cols-2">
+              <div class="choice"><input type="radio" name="scent" id="sc1" value="Gulab (rose)" checked><label for="sc1"><span><i class="dot" style="background:#E25A9A"></i>Gulab</span></label></div>
+              <div class="choice"><input type="radio" name="scent" id="sc2" value="Lavender"><label for="sc2"><span><i class="dot" style="background:#9B6FE0"></i>Lavender</span></label></div>
+              <div class="choice"><input type="radio" name="scent" id="sc3" value="Osmanthus"><label for="sc3"><span><i class="dot" style="background:#F2B632"></i>Osmanthus</span></label></div>
+              <div class="choice"><input type="radio" name="scent" id="sc4" value="Mix"><label for="sc4"><span><i class="dot" style="background:conic-gradient(#E25A9A 0 33%,#9B6FE0 0 66%,#F2B632 0)"></i>Mix</span></label></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Delivery details</legend>
+            <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
+            <div class="field"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="14" required><span class="err">Enter a 10-digit mobile number.</span></div>
+            <div class="field"><label for="email">Email <small>(optional)</small></label><input id="email" name="email" type="email" autocomplete="email"><span class="err">Check the email address.</span></div>
+            <div class="field"><label for="address">Address</label><textarea id="address" name="address" autocomplete="street-address" placeholder="House no., street, area, landmark" required></textarea><span class="err">Please enter your full address.</span></div>
+            <div class="row2">
+              <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required><span class="err">Please enter your city.</span></div>
+              <div class="field"><label for="pincode">Pincode</label><input id="pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" required><span class="err">Enter a 6-digit pincode.</span></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. Payment</legend>
+            <div class="choices cols-2">
+              <div class="choice"><input type="radio" name="payment" id="pay1" value="Cash on Delivery" checked><label for="pay1"><span>Cash on Delivery<span class="sub">Pay when it arrives</span></span></label></div>
+              <div class="choice"><input type="radio" name="payment" id="pay2" value="UPI"><label for="pay2"><span>UPI<span class="sub">We'll WhatsApp you a link</span></span></label></div>
+            </div>
+            <div class="field"><label for="notes">Note or gift message <small>(optional)</small></label><input id="notes" name="notes" placeholder="Gift message, delivery time, anything else"></div>
+          </fieldset>
+
+          <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="source" id="source">
+          <input type="hidden" name="orderId" id="orderId">
+
+          <div class="summary" aria-live="polite">
+            <div><span id="sumItem">1 box · Gulab (rose)</span><span id="sumPrice">₹449</span></div>
+            <div><span>Delivery</span><span id="sumDelivery">₹59</span></div>
+            <div class="total"><span>Total</span><span id="sumTotal">₹508</span></div>
+            <p class="hint" id="sumHint">Add one more box for free delivery.</p>
+          </div>
+
+          <p class="form-error" id="formError" role="alert"></p>
+          <button class="btn block" type="submit" id="submitBtn" style="font-size:18px;padding:18px">Place order</button>
+          <p class="fine">We'll confirm your order on WhatsApp before it ships.</p>
+        </form>
+
+        <div class="done" id="done" role="status">
+          <h3>Order received 🌸</h3>
+          <p>Your order ID is</p>
+          <p class="oid" id="doneId"></p>
+          <p>We'll message you on WhatsApp to confirm. Tap below to message us now and get it confirmed faster.</p>
+          <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
+    <div class="faq">
+      <details><summary>How long does the scent last?</summary><p>The scent lasts longest when the hair tie stays dry. Take it off before you shower or swim, and keep spare ones in their box away from sunlight.</p></details>
+      <details><summary>Is the fragrance safe for my hair?</summary><p>The fragrance is built into the fabric, so nothing wet or oily goes on your hair or scalp.</p></details>
+      <details><summary>Will it hold thick or long hair?</summary><p>Yes. The band is about 1 cm wide and very stretchy, so it holds thick ponytails and buns.</p></details>
+      <details><summary>Can I choose different scents in one order?</summary><p>Choose <b>Mix</b> to get one of each scent in a box. For a different combination, add it in the note and we'll confirm on WhatsApp.</p></details>
+      <details><summary>How does delivery work?</summary><p>We confirm every order on WhatsApp, then ship it and send you tracking. Delivery is free on orders of ₹600 or more, otherwise ₹59.</p></details>
+      <details><summary>Can I pay cash on delivery?</summary><p>Yes, Cash on Delivery is available on every order. You can also choose UPI and we'll send you a payment link.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="card">
+      <h2>Smell good from the first tie.</h2>
+      <p>Box of 3 scented hair ties for ₹449. Cash on Delivery, and free delivery on ₹600+.</p>
+      <a class="btn" href="#order">Order now</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#">Mehek<span style="color:var(--gulab)">.</span></a><p>Scented hair ties · New Delhi</p></div>
+    <div><p>WhatsApp: <span id="phoneText"></span></p><p>© 2026 Mehek</p></div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><div><b>₹449</b><small>Box of 3 · Cash on Delivery</small></div><a class="btn" href="#order">Order now</a></div>
+
+<script>
+/* ── Edit these two values ───────────────────────────────────────────── */
+const SHEET_URL = "";                   // paste your Google Apps Script web-app URL here (ends in /exec)
+const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // your WhatsApp number with country code, digits only
+/* ───────────────────────────────────────────────────────────────────── */
+const FREE_DELIVERY_FROM = 600, DELIVERY_FEE = 59;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const form = $('#orderForm');
+const rupee = n => '₹' + n.toLocaleString('en-IN');
+
+/* gallery: swipe on phones, arrows + thumbnails on desktop */
+const track = $('#gTrack'), slides = $$('#gTrack figure'), thumbs = $$('#gThumbs button'), dots = $$('#gDots span');
+let current = 0;
+function go(i) { i = (i + slides.length) % slides.length; track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+function mark(i) {
+  current = i; $('#gCount').textContent = (i + 1) + ' / ' + slides.length;
+  thumbs.forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
+  dots.forEach((d, k) => d.classList.toggle('on', k === i));
+}
+track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== current) mark(i); }, { passive: true });
+$('.g-arrow.prev').addEventListener('click', () => go(current - 1));
+$('.g-arrow.next').addEventListener('click', () => go(current + 1));
+thumbs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(current + 1); if (e.key === 'ArrowLeft') go(current - 1); });
+
+/* scent pickers anywhere on the page set the order form */
+function pickScent(value) {
+  const r = form.querySelector(`input[name=scent][value="${value}"]`); if (r) r.checked = true;
+  $$('.sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scent === value)));
+  $('#swLabel').textContent = value;
+  renderSummary();
+}
+$$('.sw').forEach(b => b.addEventListener('click', () => pickScent(b.dataset.scent)));
+$$('[data-pick]').forEach(b => b.addEventListener('click', () => { pickScent(b.dataset.pick); location.hash = 'order'; }));
+$$('[data-pack]').forEach(a => a.addEventListener('click', () => { const r = document.getElementById(a.dataset.pack); if (r) { r.checked = true; renderSummary(); } }));
+form.addEventListener('change', e => { if (e.target.name === 'scent') pickScent(e.target.value); });
+
+/* sticky bar: show after the hero, hide while the order form is on screen */
+const sticky = $('#sticky');
+const io = new IntersectionObserver(es => es.forEach(en => { sticky.dataset[en.target.id === 'order' ? 'order' : 'hero'] = en.isIntersecting ? '1' : '0';
+  sticky.classList.toggle('show', sticky.dataset.hero === '0' && sticky.dataset.order !== '1'); }), { threshold: 0.05 });
+io.observe($('.hero')); $('.hero').id = 'heroSec'; io.observe($('#order'));
+
+/* where the visitor came from (Meta ad, Instagram…) */
+const q = new URLSearchParams(location.search);
+$('#source').value = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content'), q.get('fbclid') ? 'fbclid' : ''].filter(Boolean).join(' / ') || document.referrer || 'direct';
+$('#phoneText').textContent = '+' + WHATSAPP_NUMBER.replace(/^91/, '91 ');
+
+/* order summary */
+function totals() {
+  const pack = form.querySelector('input[name=pack]:checked');
+  const scent = form.querySelector('input[name=scent]:checked').value;
+  const price = Number(pack.dataset.price);
+  const delivery = price >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE;
+  return { pack: pack.value, scent, price, delivery, total: price + delivery };
+}
+function renderSummary() {
+  const t = totals();
+  $('#sumItem').textContent = t.pack.replace(/ \(.*\)/, '') + ' · ' + t.scent;
+  $('#sumPrice').textContent = rupee(t.price);
+  $('#sumDelivery').textContent = t.delivery ? rupee(t.delivery) : 'Free';
+  $('#sumTotal').textContent = rupee(t.total);
+  $('#sumHint').textContent = t.delivery ? 'Add one more box for free delivery.' : 'Free delivery on this order.';
+}
+form.addEventListener('change', renderSummary);
+renderSummary();
+
+/* validation */
+const rules = {
+  name: v => v.trim().length >= 2,
+  phone: v => /^[6-9]\d{9}$/.test(v.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '')),
+  email: v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+  address: v => v.trim().length >= 10,
+  city: v => v.trim().length >= 2,
+  pincode: v => /^[1-9]\d{5}$/.test(v.trim())
+};
+function check(id) {
+  const el = document.getElementById(id), ok = rules[id](el.value);
+  el.closest('.field').classList.toggle('invalid', !ok);
+  el.setAttribute('aria-invalid', String(!ok));
+  return ok;
+}
+Object.keys(rules).forEach(id => document.getElementById(id).addEventListener('blur', () => check(id)));
+
+/* submit → Google Sheet */
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#formError'); err.style.display = 'none';
+  const bad = Object.keys(rules).filter(id => !check(id));
+  if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+  if (!SHEET_URL) { err.textContent = 'Ordering isn\'t connected yet. Please WhatsApp us to order.'; err.style.display = 'block'; return; }
+
+  const t = totals();
+  const orderId = 'MHK-' + Date.now().toString(36).toUpperCase().slice(-6);
+  $('#orderId').value = orderId;
+  const data = new URLSearchParams(new FormData(form));
+  data.set('phone', $('#phone').value.replace(/\D/g, '').slice(-10));
+
+  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'Placing order…';
+  try {
+    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: data });
+    form.style.display = 'none';
+    $('#doneId').textContent = orderId;
+    const msg = `Hi Mehek! I just placed order ${orderId}: ${t.pack}, ${t.scent}, total ${rupee(t.total)} (${data.get('payment')}). Name: ${data.get('name')}, ${data.get('city')} ${data.get('pincode')}.`;
+    $('#waBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    $('#done').classList.add('show');
+    $('#done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (window.fbq) fbq('track', 'Purchase', { value: t.total, currency: 'INR' });
+  } catch (x) {
+    err.textContent = 'We couldn\'t send your order. Check your internet and try again, or WhatsApp us.';
+    err.style.display = 'block';
+  } finally { btn.disabled = false; btn.textContent = 'Place order'; }
+});
+</script>
+</body>
+</html>
