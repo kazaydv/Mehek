@@ -31,6 +31,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
@@ -159,7 +161,7 @@ header.top .btn{padding:11px 20px;font-size:15px}
 .mixnote b{color:var(--ink)}
 
 /* COMPARE */
-.compare-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.compare-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 table.compare{width:100%;border-collapse:collapse;min-width:560px;font-size:15px}
 .compare th,.compare td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
 .compare th:first-child,.compare td:first-child{text-align:left;font-weight:500}
@@ -277,10 +279,12 @@ footer .logo{font-size:22px;color:var(--ink)}
   .steps .img{aspect-ratio:auto;height:100%}
   .sticky{display:flex}
   .sec{padding-block:56px}
+  .trust{grid-template-columns:repeat(2,1fr)}
   .gift .txt{padding:28px}
   .gift .photo{min-height:240px}
 }
 @media (max-width:560px){
+  html{scroll-padding-top:112px}
   .pains,.benefits{grid-template-columns:1fr}
   .trust{grid-template-columns:repeat(2,1fr)}
   .form-card{padding:20px}
@@ -290,6 +294,24 @@ footer .logo{font-size:22px;color:var(--ink)}
   .hero .wrap{padding-left:0;padding-right:0;gap:20px}
   .g-main{border-radius:0}
   .buy{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .buy h1{font-size:34px}
+  /* header: logo + nav on two rows, order button hidden (sticky bar is the phone CTA) */
+  .logo{font-size:24px}
+  header.top .wrap{height:auto;min-height:56px;flex-wrap:wrap;padding-block:8px}
+  header.top .btn{display:none}
+  nav.links{display:flex;order:3;flex-basis:100%;gap:18px;overflow-x:auto;padding-top:6px;font-size:14px}
+  nav.links a{white-space:nowrap}
+  /* how-it-works: stacked again on phones (120px thumb + text was too cramped) */
+  .steps li{grid-template-columns:1fr}
+  .steps .img{aspect-ratio:16/9;height:auto}
+  /* tap targets + sticky bar fit */
+  .sw{min-height:44px}
+  .scent button{padding:8px 0}
+  .sticky .btn{padding:12px 18px;font-size:14px}
+  .sticky small{font-size:11px}
+}
+@media (max-width:400px){
+  .choices.cols-2{grid-template-columns:1fr}
 }
 </style>
 </head>
