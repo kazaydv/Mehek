@@ -281,7 +281,16 @@ footer .logo{font-size:22px;color:var(--ink)}
   .problem .photo,.solution .photo{aspect-ratio:16/11}
   .order aside .photo{display:none}
   .steps,.scents{grid-template-columns:1fr}
-  .scent .img{aspect-ratio:16/9}
+  /* scents as compact horizontal rows, not tall vertical cards */
+  .scent{grid-template-columns:112px 1fr;grid-template-rows:none}
+  .scent .img{aspect-ratio:auto;height:100%;min-height:132px}
+  .scent .chip{left:8px;top:8px;padding:4px 8px 4px 4px;font-size:12px}
+  .scent .chip i{width:16px;height:16px}
+  .scent .txt{padding:14px 16px;gap:5px}
+  .scent h3{font-size:17px}
+  .scent .notes{font-size:14px;line-height:1.45}
+  .scent .mood{display:none}
+  .scent button{margin-top:6px;padding:9px 16px;min-height:38px;font-size:14px}
   .steps li{grid-template-columns:120px 1fr;grid-template-rows:none}
   .steps .img{aspect-ratio:auto;height:100%}
   .sticky{display:flex}
