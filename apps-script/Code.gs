@@ -1,14 +1,14 @@
 /**
  * Mehek order form → Google Sheet
- * Paste this into the "Mehek Orders" sheet: Extensions → Apps Script → replace Code.gs → Save → Deploy.
- * Then run setupHeaders() once (pick it in the function dropdown and press Run) — it writes
- * the header row below if row 1 is empty, so Email and the gift message always land in their own columns.
- * Columns (row 1): Timestamp | Order ID | Name | Phone | Email | Address | City | Pincode | Pack |
- *                  Scent | Quantity | Price (₹) | Delivery (₹) | Total (₹) | Payment | Notes / gift message | Source | Status
+ * Sheet columns: Date & Time | Name | Number | Email | Address | Package | Price | Notes / gift message | Site
+ * The header row is created automatically if it's missing.
  *
- * The form sends Email (optional field) and Notes / gift message (the "Note or gift message" field)
- * with every order, and doPost writes both into the sheet — nothing on the landing page needs to change.
+ * After pasting: Save → Deploy → Manage deployments → ✏️ Edit → Version: New version →
+ * Execute as: Me → Who has access: Anyone → Deploy.
  */
+
+const SHEET_ID = '1xXG3ut65NnqQXycG5QNrpKJ5UoN_DnIqVI7MinZv-6w';   // "Mehek Orders"
+const HEADERS = ['Date & Time', 'Name', 'Number', 'Email', 'Address', 'Package', 'Price', 'Notes / gift message', 'Site'];
 
 // Prices are set here, on the server, so nobody can change them from the browser.
 const PRICES = { '1 box (3 ties)': 449, '2 boxes (6 ties)': 799, '3 boxes (9 ties)': 1099 };
@@ -18,62 +18,77 @@ const SCENTS = ['Gulab (rose)', 'Lavender', 'Osmanthus', 'Mix'];
 const PAYMENTS = ['Cash on Delivery', 'UPI'];
 
 function doPost(e) {
-  const p = (e && e.parameter) || {};
-  if (p.website) return reply({ ok: true });              // spam bot filled the hidden field
-
-  const price = PRICES[p.pack];
-  if (!price || SCENTS.indexOf(p.scent) < 0 || PAYMENTS.indexOf(p.payment) < 0) {
-    return reply({ ok: false, error: 'bad order' });
-  }
-  const phone = String(p.phone || '').replace(/\D/g, '').slice(-10);
-  if (!/^[6-9]\d{9}$/.test(phone)) return reply({ ok: false, error: 'bad phone' });
-
-  const delivery = price >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE;
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
   try {
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    sheet.appendRow([
-      new Date(),
-      clean(p.orderId),
-      clean(p.name),
-      "'" + phone,                      // keep as text so the number isn't reformatted
-      clean(p.email),
-      clean(p.address),
-      clean(p.city),
-      "'" + clean(p.pincode),
-      p.pack,
-      p.scent,
-      1,
-      price,
-      delivery,
-      price + delivery,
-      p.payment,
-      clean(p.notes),
-      clean(p.source),
-      'New'
-    ]);
-  } finally {
-    lock.releaseLock();
+    const p = (e && e.parameter) || {};
+    if (p.website) return reply({ ok: true });                     // spam bot filled the hidden field
+
+    const price = PRICES[p.pack];
+    if (!price) return reply({ ok: false, error: 'Unknown pack: ' + p.pack });
+    if (SCENTS.indexOf(p.scent) < 0) return reply({ ok: false, error: 'Unknown scent: ' + p.scent });
+    if (PAYMENTS.indexOf(p.payment) < 0) return reply({ ok: false, error: 'Unknown payment: ' + p.payment });
+    const phone = String(p.phone || '').replace(/\D/g, '').slice(-10);
+    if (!/^[6-9]\d{9}$/.test(phone)) return reply({ ok: false, error: 'Invalid phone number' });
+
+    const total = price + (price >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE);
+    const address = [clean(p.address), clean(p.city)].filter(String).join(', ') + (p.pincode ? ' - ' + clean(p.pincode) : '');
+
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const sheet = getSheet();
+      sheet.appendRow([
+        new Date(),                         // Date & Time
+        clean(p.name),                      // Name
+        "'" + phone,                        // Number (kept as text)
+        clean(p.email),                     // Email (optional — blank if they skipped it)
+        address,                            // Address
+        p.pack + ' · ' + p.scent,           // Package
+        total,                              // Price (₹, incl. delivery)
+        clean(p.notes),                     // Notes / gift message
+        clean(p.source) || 'direct'         // Site (ad / where they came from)
+      ]);
+      const row = sheet.getLastRow();
+      sheet.getRange(row, 1).setNumberFormat('dd-mmm-yyyy hh:mm am/pm');
+      sheet.getRange(row, 7).setNumberFormat('₹#,##0');
+    } finally {
+      lock.releaseLock();
+    }
+    return reply({ ok: true, orderId: p.orderId });
+  } catch (err) {
+    console.error(err);                     // see Apps Script → Executions
+    return reply({ ok: false, error: String(err && err.message || err) });
   }
-  return reply({ ok: true, orderId: p.orderId });
 }
 
-// Run once after pasting this file: writes the header row (row 1) if it is empty.
-// Email is column E, Notes / gift message is column Q.
-function setupHeaders() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (sheet.getRange(1, 1).getValue()) return;   // headers already there, do nothing
-  sheet.getRange(1, 1, 1, 18).setValues([[
-    'Timestamp', 'Order ID', 'Name', 'Phone', 'Email', 'Address', 'City', 'Pincode', 'Pack',
-    'Scent', 'Quantity', 'Price (₹)', 'Delivery (₹)', 'Total (₹)', 'Payment',
-    'Notes / gift message', 'Source', 'Status'
-  ]]);
-}
-
-// Opening the web-app URL in a browser shows this, so you can check it's live.
+// Opening the /exec URL in a browser checks the connection and sets up the header row.
 function doGet() {
-  return reply({ ok: true, message: 'Mehek order form is connected.' });
+  try {
+    const sheet = getSheet();
+    return reply({ ok: true, message: 'Mehek order form is connected.', sheet: sheet.getParent().getName() });
+  } catch (err) {
+    return reply({ ok: false, error: 'Script is live but cannot open the sheet: ' + (err && err.message || err) });
+  }
+}
+
+// First tab of the sheet, with the header row guaranteed.
+function getSheet() {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+  ensureHeader(sheet);
+  return sheet;
+}
+
+function ensureHeader(sheet) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 0) {
+    const width = Math.max(sheet.getLastColumn(), HEADERS.length);
+    const current = sheet.getRange(1, 1, 1, width).getValues()[0].map(String);
+    const matches = HEADERS.every((h, i) => current[i] === h) && current.slice(HEADERS.length).every(v => v === '');
+    if (matches) return;                    // header already correct
+    if (lastRow > 1) return;                // orders exist under a different header: don't touch them
+    sheet.getRange(1, 1, 1, width).clearContent();   // only an old header, no orders: replace it
+  }
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+  sheet.setFrozenRows(1);
 }
 
 // Trim, cap length, and stop text that starts with = + - @ from running as a spreadsheet formula.
