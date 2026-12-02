@@ -1,8 +1,13 @@
 /**
  * Mehek order form → Google Sheet
  * Paste this into the "Mehek Orders" sheet: Extensions → Apps Script → replace Code.gs → Save → Deploy.
- * Columns (row 1): Timestamp | Order ID | Name | Phone (WhatsApp) | Email | Address | City | Pincode | Pack |
- *                  Scent | Quantity | Price (₹) | Delivery (₹) | Total (₹) | Payment | Notes | Source | Status
+ * Then run setupHeaders() once (pick it in the function dropdown and press Run) — it writes
+ * the header row below if row 1 is empty, so Email and the gift message always land in their own columns.
+ * Columns (row 1): Timestamp | Order ID | Name | Phone | Email | Address | City | Pincode | Pack |
+ *                  Scent | Quantity | Price (₹) | Delivery (₹) | Total (₹) | Payment | Notes / gift message | Source | Status
+ *
+ * The form sends Email (optional field) and Notes / gift message (the "Note or gift message" field)
+ * with every order, and doPost writes both into the sheet — nothing on the landing page needs to change.
  */
 
 // Prices are set here, on the server, so nobody can change them from the browser.
@@ -52,6 +57,18 @@ function doPost(e) {
     lock.releaseLock();
   }
   return reply({ ok: true, orderId: p.orderId });
+}
+
+// Run once after pasting this file: writes the header row (row 1) if it is empty.
+// Email is column E, Notes / gift message is column Q.
+function setupHeaders() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sheet.getRange(1, 1).getValue()) return;   // headers already there, do nothing
+  sheet.getRange(1, 1, 1, 18).setValues([[
+    'Timestamp', 'Order ID', 'Name', 'Phone', 'Email', 'Address', 'City', 'Pincode', 'Pack',
+    'Scent', 'Quantity', 'Price (₹)', 'Delivery (₹)', 'Total (₹)', 'Payment',
+    'Notes / gift message', 'Source', 'Status'
+  ]]);
 }
 
 // Opening the web-app URL in a browser shows this, so you can check it's live.
