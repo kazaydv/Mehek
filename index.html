@@ -169,6 +169,7 @@ table.compare{width:100%;border-collapse:collapse;min-width:560px;font-size:15px
 .compare thead th.us{color:#fff;background:var(--gulab)}
 .compare td.us{background:color-mix(in srgb,var(--gulab) 7%,transparent);font-weight:700}
 .compare tr:last-child td{border-bottom:0}
+.compare-cards{display:none}
 .y{color:var(--leaf);font-weight:700}.n{color:#A8949F}
 
 /* BOX */
@@ -266,6 +267,12 @@ footer .logo{font-size:22px;color:var(--ink)}
 .sticky .btn{padding:13px 22px;font-size:15px}
 
 @media (max-width:900px){
+  /* mobile flow: gallery → headline → price → scent → buy → story (price and CTA first, copy after) */
+  .buy .eyebrow{order:0}.buy h1{order:1}.buy .price-row{order:2}.buy .swatches{order:3}.buy .btn.block{order:4}
+  .buy .lede{order:5}.buy .ticks{order:6}.buy .trust{order:7}
+  /* order summary stays visible while filling the form */
+  .summary{position:sticky;top:84px;z-index:5;box-shadow:0 10px 24px -18px rgba(43,22,49,.4)}
+  .sticky{box-shadow:0 -8px 24px rgba(43,22,49,.12)}
   nav.links{display:none}
   .hero .wrap,.problem .grid,.solution .grid,.box .grid,.order .grid,.gift .card{grid-template-columns:1fr}
   .gallery,.order aside{position:static}
@@ -306,6 +313,34 @@ footer .logo{font-size:22px;color:var(--ink)}
   .steps .img{aspect-ratio:16/9;height:auto}
   /* tap targets + sticky bar fit */
   .sw{min-height:44px}
+  .sec{padding-block:48px}
+  .sec-head h2{font-size:28px}
+  .buy .lede{font-size:17px}
+  .buy{gap:14px}
+  .sw-row{display:grid;grid-template-columns:1fr 1fr}
+  .sw{justify-content:center;padding:10px 12px;min-height:48px}
+  .trust div{padding:14px 8px}
+  /* scent cards: Choose becomes a real tappable pill button */
+  .scent button{margin-top:10px;background:var(--soft);border:1.5px solid var(--line);border-radius:999px;
+    padding:12px 20px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  .scent button:hover{border-color:var(--gulab)}
+  /* compare: stacked cards instead of a sideways-scrolling table */
+  .compare-wrap{display:none}
+  .compare-cards{display:grid;gap:12px}
+  .ccard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .ccard.us{border-color:var(--gulab);background:color-mix(in srgb,var(--gulab) 5%,#fff)}
+  .ccard-title{font-family:var(--display);font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+  .ccard-badge{background:var(--gulab);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .ccard ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+  .ccard li{display:flex;gap:10px;align-items:flex-start}
+  .ccard li span{font-weight:700;flex:none}
+  /* gift + final: full-width CTA, tighter padding */
+  .gift .btn{justify-self:stretch;text-align:center}
+  .gift .txt{padding:24px}
+  .gift .photo{min-height:200px}
+  .final .card{padding:40px 20px}
+  .faq summary{font-size:16px}
+  .summary{top:118px}
   .scent button{padding:8px 0}
   .sticky .btn{padding:12px 18px;font-size:14px}
   .sticky small{font-size:11px}
@@ -478,6 +513,38 @@ footer .logo{font-size:22px;color:var(--ink)}
           <tr><td>Doubles as a bracelet</td><td class="us y">✓</td><td class="n">✕</td><td class="n">✕</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="compare-cards" aria-label="Mehek compared with alternatives">
+      <div class="ccard us">
+        <p class="ccard-title">Mehek <span class="ccard-badge">Best</span></p>
+        <ul>
+          <li><span class="y">✓</span> Hair smells nice</li>
+          <li><span class="y">✓</span> Holds your hair</li>
+          <li><span class="y">✓</span> Nothing sprayed on hair</li>
+          <li><span class="y">✓</span> Soft, wide band</li>
+          <li><span class="y">✓</span> Doubles as a bracelet</li>
+        </ul>
+      </div>
+      <div class="ccard">
+        <p class="ccard-title">Rubber band</p>
+        <ul>
+          <li><span class="n">✕</span> Hair smells nice</li>
+          <li><span class="y">✓</span> Holds your hair</li>
+          <li><span class="y">✓</span> Nothing sprayed on hair</li>
+          <li><span class="n">✕</span> Soft, wide band</li>
+          <li><span class="n">✕</span> Doubles as a bracelet</li>
+        </ul>
+      </div>
+      <div class="ccard">
+        <p class="ccard-title">Hair perfume</p>
+        <ul>
+          <li><span class="y">✓</span> Hair smells nice</li>
+          <li><span class="n">✕</span> Holds your hair</li>
+          <li><span class="n">✕</span> Nothing sprayed on hair</li>
+          <li><span class="n">–</span> Soft, wide band</li>
+          <li><span class="n">✕</span> Doubles as a bracelet</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
