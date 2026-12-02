@@ -355,7 +355,7 @@ footer .logo{font-size:22px;color:var(--ink)}
         <div><span>💵</span>Cash on Delivery</div>
         <div><span>🚚</span>Ships across India</div>
         <div><span>🎁</span>Gift-ready box</div>
-        <div><span>💬</span>WhatsApp support</div>
+        <div><span>📞</span>We call to confirm</div>
       </div>
     </div>
   </div>
@@ -503,7 +503,7 @@ footer .logo{font-size:22px;color:var(--ink)}
         <div class="photo"><img src="assets/hero-ponytail.jpg" alt="" loading="lazy"></div>
         <div class="assure">
           <div>💵 <span><b>Cash on Delivery</b> on every order</span></div>
-          <div>💬 <span><b>WhatsApp confirmation</b> before we ship</span></div>
+          <div>📞 <span><b>We call to confirm</b> before we ship</span></div>
           <div>🚚 <span><b>Free delivery</b> on orders ₹600+</span></div>
         </div>
       </aside>
@@ -532,7 +532,7 @@ footer .logo{font-size:22px;color:var(--ink)}
           <fieldset>
             <legend>3. Delivery details</legend>
             <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
-            <div class="field"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="14" required><span class="err">Enter a 10-digit mobile number.</span></div>
+            <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="14" required><span class="err">Enter a 10-digit mobile number.</span></div>
             <div class="field"><label for="email">Email <small>(optional)</small></label><input id="email" name="email" type="email" autocomplete="email"><span class="err">Check the email address.</span></div>
             <div class="field"><label for="address">Address</label><textarea id="address" name="address" autocomplete="street-address" placeholder="House no., street, area, landmark" required></textarea><span class="err">Please enter your full address.</span></div>
             <div class="row2">
@@ -545,7 +545,7 @@ footer .logo{font-size:22px;color:var(--ink)}
             <legend>4. Payment</legend>
             <div class="choices cols-2">
               <div class="choice"><input type="radio" name="payment" id="pay1" value="Cash on Delivery" checked><label for="pay1"><span>Cash on Delivery<span class="sub">Pay when it arrives</span></span></label></div>
-              <div class="choice"><input type="radio" name="payment" id="pay2" value="UPI"><label for="pay2"><span>UPI<span class="sub">We'll WhatsApp you a link</span></span></label></div>
+              <div class="choice"><input type="radio" name="payment" id="pay2" value="UPI"><label for="pay2"><span>UPI<span class="sub">We'll send you a payment link</span></span></label></div>
             </div>
             <div class="field"><label for="notes">Note or gift message <small>(optional)</small></label><input id="notes" name="notes" placeholder="Gift message, delivery time, anything else"></div>
           </fieldset>
@@ -563,15 +563,14 @@ footer .logo{font-size:22px;color:var(--ink)}
 
           <p class="form-error" id="formError" role="alert"></p>
           <button class="btn block" type="submit" id="submitBtn" style="font-size:18px;padding:18px">Place order</button>
-          <p class="fine">We'll confirm your order on WhatsApp before it ships.</p>
+          <p class="fine">We'll contact you to confirm your order before it ships.</p>
         </form>
 
         <div class="done" id="done" role="status">
-          <h3>Order received 🌸</h3>
+          <h3>Order confirmed! 🌸</h3>
           <p>Your order ID is</p>
           <p class="oid" id="doneId"></p>
-          <p>We'll message you on WhatsApp to confirm. Tap below to message us now and get it confirmed faster.</p>
-          <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+          <p>Thank you! Your order is confirmed. We'll contact you shortly to confirm and deliver your product.</p>
         </div>
       </div>
     </div>
@@ -586,8 +585,8 @@ footer .logo{font-size:22px;color:var(--ink)}
       <details><summary>How long does the scent last?</summary><p>The scent is built into the fabric and fades gradually with wear. We don't promise a set number of hours. It lasts longest when the hair tie stays dry — take it off before you shower or swim, and keep spare ones in their box away from sunlight.</p></details>
       <details><summary>Is the fragrance safe for my hair?</summary><p>The fragrance is built into the fabric, so nothing wet or oily goes on your hair or scalp.</p></details>
       <details><summary>Will it hold thick or long hair?</summary><p>Yes. The band is about 1 cm wide and very stretchy, so it holds thick ponytails and buns.</p></details>
-      <details><summary>Can I choose different scents in one order?</summary><p>Choose <b>Mix</b> to get one of each scent in a box. For a different combination, add it in the note and we'll confirm on WhatsApp.</p></details>
-      <details><summary>How does delivery work?</summary><p>We confirm every order on WhatsApp, then ship it and send you tracking. Delivery is free on orders of ₹600 or more, otherwise ₹59.</p></details>
+      <details><summary>Can I choose different scents in one order?</summary><p>Choose <b>Mix</b> to get one of each scent in a box. For a different combination, add it in the note and we'll confirm it when we contact you.</p></details>
+      <details><summary>How does delivery work?</summary><p>We contact you to confirm every order, then ship it and send you tracking. Delivery is free on orders of ₹600 or more, otherwise ₹59.</p></details>
       <details><summary>Can I pay cash on delivery?</summary><p>Yes, Cash on Delivery is available on every order. You can also choose UPI and we'll send you a payment link.</p></details>
     </div>
   </div>
@@ -606,7 +605,7 @@ footer .logo{font-size:22px;color:var(--ink)}
 <footer>
   <div class="wrap">
     <div><a class="logo" href="#">Mehek<span style="color:var(--gulab)">.</span></a><p>Scented hair ties · New Delhi</p></div>
-    <div><p>WhatsApp: <span id="phoneText"></span></p><p>© 2026 Mehek</p></div>
+    <div><p>© 2026 Mehek</p></div>
   </div>
 </footer>
 
@@ -615,7 +614,6 @@ footer .logo{font-size:22px;color:var(--ink)}
 <script>
 /* ── Edit these two values ───────────────────────────────────────────── */
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxvQxPqaS4jhTPUnUkaiyuBNhjTyiaXKDjamKmrjXaSGbz6qUKTskFPcSkIuxWwZuQU/exec";                   // paste your Google Apps Script web-app URL here (ends in /exec)
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // your WhatsApp number with country code, digits only
 /* ───────────────────────────────────────────────────────────────────── */
 const FREE_DELIVERY_FROM = 600, DELIVERY_FEE = 59;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -661,7 +659,7 @@ io.observe($('.hero')); $('.hero').id = 'heroSec'; io.observe($('#order'));
 /* where the visitor came from (Meta ad, Instagram…) */
 const q = new URLSearchParams(location.search);
 $('#source').value = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content'), q.get('fbclid') ? 'fbclid' : ''].filter(Boolean).join(' / ') || document.referrer || 'direct';
-$('#phoneText').textContent = '+' + WHATSAPP_NUMBER.replace(/^91/, '91 ');
+
 
 /* order summary */
 function totals() {
@@ -705,7 +703,7 @@ form.addEventListener('submit', async e => {
   const err = $('#formError'); err.style.display = 'none';
   const bad = Object.keys(rules).filter(id => !check(id));
   if (bad.length) { document.getElementById(bad[0]).focus(); return; }
-  if (!SHEET_URL) { err.textContent = 'Ordering isn\'t connected yet. Please WhatsApp us to order.'; err.style.display = 'block'; return; }
+  if (!SHEET_URL) { err.textContent = 'Ordering isn\'t connected yet. Please try again.'; err.style.display = 'block'; return; }
 
   const t = totals();
   const orderId = 'MHK-' + Date.now().toString(36).toUpperCase().slice(-6);
@@ -718,13 +716,11 @@ form.addEventListener('submit', async e => {
     await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: data });
     form.style.display = 'none';
     $('#doneId').textContent = orderId;
-    const msg = `Hi Mehek! I just placed order ${orderId}: ${t.pack}, ${t.scent}, total ${rupee(t.total)} (${data.get('payment')}). Name: ${data.get('name')}, ${data.get('city')} ${data.get('pincode')}.`;
-    $('#waBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     $('#done').classList.add('show');
     $('#done').scrollIntoView({ behavior: 'smooth', block: 'center' });
     if (window.fbq) fbq('track', 'Purchase', { value: t.total, currency: 'INR' });
   } catch (x) {
-    err.textContent = 'We couldn\'t send your order. Check your internet and try again, or WhatsApp us.';
+    err.textContent = 'We couldn\'t send your order. Check your internet and try again.';
     err.style.display = 'block';
   } finally { btn.disabled = false; btn.textContent = 'Place order'; }
 });
