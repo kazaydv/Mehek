@@ -648,8 +648,8 @@ function pickScent(value) {
   renderSummary();
 }
 $$('.sw').forEach(b => b.addEventListener('click', () => pickScent(b.dataset.scent)));
-$$('[data-pick]').forEach(b => b.addEventListener('click', () => { pickScent(b.dataset.pick); location.hash = 'order'; }));
-$$('[data-pack]').forEach(a => a.addEventListener('click', () => { const r = document.getElementById(a.dataset.pack); if (r) { r.checked = true; renderSummary(); } }));
+$$('[data-pick]').forEach(b => b.addEventListener('click', () => { pickScent(b.dataset.pick); document.getElementById('order').scrollIntoView({ behavior: 'smooth' }); }));
+$$('[data-pack]').forEach(a => a.addEventListener('click', () => { const r = document.getElementById(a.dataset.pack); if (r) { r.checked = true; renderSummary(); } document.getElementById('order').scrollIntoView({ behavior: 'smooth' }); }));
 form.addEventListener('change', e => { if (e.target.name === 'scent') pickScent(e.target.value); });
 
 /* sticky bar: show after the hero, hide while the order form is on screen */
