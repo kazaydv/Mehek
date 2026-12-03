@@ -13,3 +13,6 @@ From the supplier's Alibaba listing (Tieling Xinzhen Decoration Co.). The suppli
 - life-gift.jpg: https://unsplash.com/photos/a-present-wrapped-in-pink-ribbon-on-a-floral-background-6oAWnDGR4JY
 
 The people in the stock photos are models, not customers. Don't present them as customer reviews.
+
+## Real photo: problem-metro.jpg (Sound familiar? section)
+A real photograph, not AI: a rainy day at a Delhi Metro station platform, New Delhi. Photo by SANZU TAMU, Pexels free licence, taken 20 Aug 2024 on a Canon EOS R10. https://www.pexels.com/photo/urban-commute-delhi-metro-station-31743457/
