@@ -14,5 +14,5 @@ From the supplier's Alibaba listing (Tieling Xinzhen Decoration Co.). The suppli
 
 The people in the stock photos are models, not customers. Don't present them as customer reviews.
 
-## Real photo: problem-hair-metro.jpg (Sound familiar? section)
+## Real photo: problem-girl-metro-final.jpg (Sound familiar? section)
 A real photograph, not AI: a woman tossing her long hair in a subway station. Photo by Henrique Morais, Pexels free licence, taken 6 Dec 2020 on a Canon EOS Rebel SL3. https://www.pexels.com/photo/woman-tossing-her-hair-at-subway-station-10344709/ (the two Delhi station photos, 31743457 and 31743450, were replaced — an empty station says nothing about hair)
