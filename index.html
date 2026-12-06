@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mehek · Scented Hair Ties</title>
-<meta name="description" content="Thick, stretchy hair ties with fragrance built in. Gulab, Lavender and Osmanthus. Box of 3 for ₹449. Cash on Delivery across India.">
+<meta name="description" content="Slim, stretchy hair ties with fragrance built in. Gulab, Lavender and Osmanthus. Box of 3 for ₹449. Cash on Delivery across India.">
 <meta property="og:title" content="Mehek · Hair that smells fresh all day">
 <meta property="og:description" content="Scented hair ties. Box of 3 for ₹449. Cash on Delivery.">
 <meta property="og:image" content="https://mehekcollections.shop/assets/hero-ponytail.jpg">
-<meta property="og:url" content="https://kazaydv.github.io/Mehek/">
+<meta property="og:url" content="https://mehekcollections.shop/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2B1631">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -16,7 +16,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<!-- Meta Pixel: paste your pixel code here once you create it in Meta Events Manager -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1708791057591561');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', { content_name: 'Mehek Scented Hair Ties', content_type: 'product', value: 449, currency: 'INR' });
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1708791057591561&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <style>
 /* Page flow (one job: get the order):
    bar → header → HERO (gallery + buy box) → problem → solution → how it works → scents → compare
@@ -774,6 +791,13 @@ function renderSummary() {
   $('#sumHint').textContent = t.delivery ? 'Add one more box for free delivery.' : 'Free delivery on this order.';
 }
 form.addEventListener('change', renderSummary);
+let checkoutTracked = false;
+form.addEventListener('focusin', () => {
+  if (checkoutTracked || !window.fbq) return;
+  checkoutTracked = true;
+  const t = totals();
+  fbq('track', 'InitiateCheckout', { value: t.total, currency: 'INR', content_name: t.pack + ' · ' + t.scent, content_type: 'product', num_items: 1 });
+});
 renderSummary();
 
 /* validation */
@@ -814,7 +838,7 @@ form.addEventListener('submit', async e => {
     $('#doneId').textContent = orderId;
     $('#done').classList.add('show');
     $('#done').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (window.fbq) fbq('track', 'Purchase', { value: t.total, currency: 'INR' });
+    if (window.fbq) fbq('track', 'Purchase', { value: t.total, currency: 'INR', content_name: t.pack + ' · ' + t.scent, content_type: 'product', num_items: 1 }, { eventID: orderId });
   } catch (x) {
     err.textContent = 'We couldn\'t send your order. Check your internet and try again.';
     err.style.display = 'block';
